@@ -1,0 +1,373 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="徐鑫莉，上海理工大学机械工程学院副教授，硕士生导师。研究方向：自动驾驶、深度强化学习、迁移强化学习、多机器人协同与博弈、海洋智能无人系统。发表论文30余篇，主持国家自然科学基金青年项目。">
+<meta name="keywords" content="徐鑫莉, 上海理工大学, 机械工程学院, 副教授, 硕导, 自动驾驶, 深度强化学习, 迁移强化学习, 无人艇, 无人系统, 多机器人协同, 海洋智能, 路径规划, 避碰控制, xuxinli, USST">
+<title>徐鑫莉 | 上海理工大学机械工程学院副教授</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Serif+SC:wght@400;600;700&family=Source+Code+Pro:wght@400;600&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --ink: #1a1a2e;
+    --ink-light: #4a4a6a;
+    --paper: #f7f5f0;
+    --accent: #c0392b;
+    --border: #d4cfc8;
+    --white: #ffffff;
+  }
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  body { font-family: 'Noto Serif SC', serif; background: var(--paper); color: var(--ink); line-height: 1.8; overflow-x: hidden; }
+
+  header { background: var(--ink); color: var(--white); position: relative; overflow: hidden; }
+  header::before { content: ''; position: absolute; inset: 0; background: repeating-linear-gradient(45deg, transparent, transparent 40px, rgba(255,255,255,0.015) 40px, rgba(255,255,255,0.015) 80px); }
+  .header-inner { max-width: 920px; margin: 0 auto; padding: 56px 40px 48px; display: grid; grid-template-columns: 1fr auto; gap: 40px; align-items: end; position: relative; z-index: 1; }
+  .header-tag { font-family: 'Source Code Pro', monospace; font-size: 11px; letter-spacing: 3px; color: var(--accent); text-transform: uppercase; margin-bottom: 16px; opacity: 0; animation: fadeUp 0.6s ease forwards; }
+  h1 { font-size: clamp(2.4rem, 5vw, 3.6rem); font-weight: 700; letter-spacing: -0.5px; line-height: 1.1; opacity: 0; animation: fadeUp 0.6s ease 0.1s forwards; }
+  .header-sub { margin-top: 14px; font-size: 0.95rem; color: rgba(255,255,255,0.65); line-height: 1.7; opacity: 0; animation: fadeUp 0.6s ease 0.2s forwards; }
+  .header-sub span { display: inline-block; margin-right: 20px; white-space: nowrap; }
+  .header-badges { display: flex; flex-direction: column; align-items: center; gap: 8px; opacity: 0; animation: fadeUp 0.6s ease 0.3s forwards; }
+  .badge { font-family: 'Source Code Pro', monospace; font-size: 10px; letter-spacing: 1.5px; color: rgba(255,255,255,0.4); border: 1px solid rgba(255,255,255,0.12); padding: 6px 14px; white-space: nowrap; text-align: center; }
+
+  .stat-bar { background: var(--accent); color: var(--white); }
+  .stat-inner { max-width: 920px; margin: 0 auto; padding: 0 40px; display: flex; }
+  .stat-item { padding: 16px 32px 16px 0; margin-right: 32px; border-right: 1px solid rgba(255,255,255,0.25); }
+  .stat-item:last-child { border-right: none; }
+  .stat-num { font-family: 'Source Code Pro', monospace; font-size: 1.5rem; font-weight: 600; line-height: 1; }
+  .stat-label { font-size: 0.75rem; opacity: 0.8; margin-top: 4px; }
+
+  nav { background: var(--white); border-bottom: 2px solid var(--ink); position: sticky; top: 0; z-index: 100; }
+  .nav-inner { max-width: 920px; margin: 0 auto; padding: 0 40px; display: flex; overflow-x: auto; }
+  nav a { display: block; padding: 14px 18px; font-family: 'Source Code Pro', monospace; font-size: 11px; letter-spacing: 2px; color: var(--ink-light); text-decoration: none; text-transform: uppercase; border-bottom: 2px solid transparent; margin-bottom: -2px; white-space: nowrap; transition: color 0.2s, border-color 0.2s; }
+  nav a:hover { color: var(--accent); border-bottom-color: var(--accent); }
+
+  main { max-width: 920px; margin: 0 auto; padding: 0 40px 80px; }
+  section { padding: 56px 0 0; opacity: 0; transform: translateY(20px); transition: opacity 0.5s ease, transform 0.5s ease; }
+  section.visible { opacity: 1; transform: none; }
+
+  .section-label { display: flex; align-items: center; gap: 16px; margin-bottom: 28px; }
+  .section-label h2 { font-size: 0.72rem; letter-spacing: 4px; text-transform: uppercase; font-family: 'Source Code Pro', monospace; color: var(--accent); font-weight: 600; white-space: nowrap; }
+  .section-label::after { content: ''; flex: 1; height: 1px; background: var(--border); }
+
+  .bio-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+  .bio-card { background: var(--white); border: 1px solid var(--border); padding: 24px 28px; }
+  .bio-card.full { grid-column: span 2; }
+  .bio-card-label { font-family: 'Source Code Pro', monospace; font-size: 10px; letter-spacing: 2px; color: var(--ink-light); text-transform: uppercase; margin-bottom: 8px; }
+  .bio-card-value { font-size: 1rem; font-weight: 600; color: var(--ink); line-height: 1.6; }
+  .bio-card-value a { color: var(--accent); text-decoration: none; }
+  .bio-card-value a:hover { text-decoration: underline; }
+
+  .timeline { display: flex; flex-direction: column; }
+  .timeline-item { display: grid; grid-template-columns: 160px 1fr; gap: 24px; padding: 20px 0; border-bottom: 1px solid var(--border); }
+  .timeline-item:last-child { border-bottom: none; }
+  .timeline-date { font-family: 'Source Code Pro', monospace; font-size: 12px; color: var(--ink-light); padding-top: 3px; }
+  .timeline-content strong { display: block; font-size: 1rem; font-weight: 600; margin-bottom: 3px; }
+  .timeline-content span { font-size: 0.88rem; color: var(--ink-light); }
+
+  .research-list { display: flex; flex-direction: column; gap: 14px; }
+  .research-item { background: var(--white); border-left: 3px solid var(--accent); padding: 20px 24px; }
+  .research-item h3 { font-size: 1rem; font-weight: 600; margin-bottom: 6px; }
+  .research-item p { font-size: 0.88rem; color: var(--ink-light); line-height: 1.7; }
+
+  .project-item { padding: 20px 0; border-bottom: 1px solid var(--border); display: grid; grid-template-columns: 28px 1fr auto; gap: 16px; align-items: start; }
+  .project-item:last-child { border-bottom: none; }
+  .project-num { font-family: 'Source Code Pro', monospace; font-size: 12px; font-weight: 600; color: var(--accent); padding-top: 3px; }
+  .project-title strong { display: block; font-size: 0.95rem; font-weight: 600; line-height: 1.6; }
+  .project-title small { display: block; color: var(--ink-light); font-size: 0.83rem; margin-top: 3px; }
+  .project-status { font-family: 'Source Code Pro', monospace; font-size: 10px; letter-spacing: 1px; padding: 4px 10px; border: 1px solid; white-space: nowrap; margin-top: 3px; }
+  .status-active { color: #16a34a; border-color: #16a34a; }
+
+  .pub-summary { background: var(--white); border: 1px solid var(--border); padding: 20px 28px; margin-bottom: 24px; font-size: 0.95rem; line-height: 1.8; }
+  .pub-summary strong { color: var(--accent); }
+  .pub-item { padding: 18px 0; border-bottom: 1px solid var(--border); display: grid; grid-template-columns: 28px 1fr; gap: 16px; font-size: 0.9rem; line-height: 1.8; }
+  .pub-item:last-child { border-bottom: none; }
+  .pub-num { font-family: 'Source Code Pro', monospace; font-size: 12px; font-weight: 600; color: var(--accent); padding-top: 2px; }
+  .pub-title { font-weight: 600; margin-bottom: 4px; font-style: italic; }
+  .pub-meta { color: var(--ink-light); font-size: 0.83rem; }
+  .pub-journal { color: var(--ink); font-weight: 600; font-style: normal; }
+
+  .service-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+  .service-block { background: var(--white); border: 1px solid var(--border); padding: 22px 26px; }
+  .service-block h3 { font-family: 'Source Code Pro', monospace; font-size: 10px; letter-spacing: 2px; text-transform: uppercase; color: var(--ink-light); margin-bottom: 14px; }
+  .service-block ul { list-style: none; }
+  .service-block li { font-size: 0.88rem; padding: 3px 0; line-height: 1.6; }
+  .service-block li::before { content: '— '; color: var(--accent); }
+
+  .recruit-box { background: var(--ink); color: var(--white); padding: 32px 36px; }
+  .recruit-box p { font-size: 0.95rem; line-height: 1.9; color: rgba(255,255,255,0.82); }
+  .recruit-box p + p { margin-top: 14px; }
+  .recruit-highlight { color: var(--white); font-weight: 600; }
+
+  .contact-bar { background: var(--ink); color: var(--white); padding: 40px; margin-top: 56px; display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 32px; }
+  .contact-item label { display: block; font-family: 'Source Code Pro', monospace; font-size: 10px; letter-spacing: 2px; color: rgba(255,255,255,0.4); text-transform: uppercase; margin-bottom: 8px; }
+  .contact-item p { font-size: 0.9rem; color: rgba(255,255,255,0.85); line-height: 1.7; }
+  .contact-item a { color: var(--accent); text-decoration: none; }
+  .contact-item a:hover { text-decoration: underline; }
+
+  @keyframes fadeUp { from { opacity: 0; transform: translateY(16px); } to { opacity: 1; transform: translateY(0); } }
+
+  @media (max-width: 640px) {
+    .header-inner { grid-template-columns: 1fr; }
+    .header-badges { display: none; }
+    main { padding: 0 20px 60px; }
+    .bio-grid, .service-grid { grid-template-columns: 1fr; }
+    .bio-card.full { grid-column: span 1; }
+    .contact-bar { grid-template-columns: 1fr; padding: 32px 20px; }
+    .timeline-item { grid-template-columns: 1fr; gap: 4px; }
+    .project-item { grid-template-columns: 28px 1fr; }
+    .project-status { display: none; }
+    .stat-inner { flex-wrap: wrap; }
+    .stat-item { border-right: none; }
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="header-inner">
+    <div>
+      <div class="header-tag">上海理工大学 · 机械工程学院 · 工程基础系</div>
+      <h1>徐鑫莉</h1>
+      <div class="header-sub">
+        <span>副教授</span>
+        <span>硕士生导师</span>
+        <span>博士后（上海交通大学）</span>
+      </div>
+    </div>
+    <div class="header-badges">
+      <div class="badge">USST · MEC</div>
+      <div class="badge">IEEE MEMBER</div>
+      <div class="badge">NSFC · 青年项目</div>
+      <div class="badge">博士后 · 上海交大</div>
+    </div>
+  </div>
+</header>
+
+<div class="stat-bar">
+  <div class="stat-inner">
+    <div class="stat-item"><div class="stat-num">30+</div><div class="stat-label">发表论文</div></div>
+    <div class="stat-item"><div class="stat-num">10+</div><div class="stat-label">SCI 检索</div></div>
+    <div class="stat-item"><div class="stat-num">3</div><div class="stat-label">在研项目</div></div>
+    <div class="stat-item"><div class="stat-num">4</div><div class="stat-label">期刊编委</div></div>
+  </div>
+</div>
+
+<nav>
+  <div class="nav-inner">
+    <a href="#bio">基本信息</a>
+    <a href="#experience">工作经历</a>
+    <a href="#research">研究方向</a>
+    <a href="#projects">科研项目</a>
+    <a href="#publications">代表论文</a>
+    <a href="#service">学术兼职</a>
+    <a href="#recruit">招生信息</a>
+    <a href="#contact">联系方式</a>
+  </div>
+</nav>
+
+<main>
+
+  <section id="bio">
+    <div class="section-label"><h2>基本信息</h2></div>
+    <div class="bio-grid">
+      <div class="bio-card">
+        <div class="bio-card-label">职称 / 职务</div>
+        <div class="bio-card-value">副教授 · 硕士生导师</div>
+      </div>
+      <div class="bio-card">
+        <div class="bio-card-label">所在系部</div>
+        <div class="bio-card-value">工程基础系</div>
+      </div>
+      <div class="bio-card">
+        <div class="bio-card-label">最高学历学位</div>
+        <div class="bio-card-value">博士研究生</div>
+      </div>
+      <div class="bio-card">
+        <div class="bio-card-label">电子邮箱</div>
+        <div class="bio-card-value"><a href="mailto:xuxinli@usst.edu.cn">xuxinli@usst.edu.cn</a></div>
+      </div>
+      <div class="bio-card full">
+        <div class="bio-card-label">通讯地址</div>
+        <div class="bio-card-value">上海市军工路516号 · 上海理工大学机械工程学院</div>
+      </div>
+    </div>
+  </section>
+
+  <section id="experience">
+    <div class="section-label"><h2>教育与工作经历</h2></div>
+    <div class="timeline">
+      <div class="timeline-item">
+        <div class="timeline-date">2025.7 — 至今</div>
+        <div class="timeline-content"><strong>副教授</strong><span>上海理工大学 · 机械工程学院</span></div>
+      </div>
+      <div class="timeline-item">
+        <div class="timeline-date">2020.12 — 2025.6</div>
+        <div class="timeline-content"><strong>讲师</strong><span>上海理工大学 · 机械工程学院</span></div>
+      </div>
+      <div class="timeline-item">
+        <div class="timeline-date">2018.9 — 2020.12</div>
+        <div class="timeline-content"><strong>博士后 / 助理研究员</strong><span>上海交通大学 · 控制科学与工程</span></div>
+      </div>
+    </div>
+  </section>
+
+  <section id="research">
+    <div class="section-label"><h2>研究方向</h2></div>
+    <div class="research-list">
+      <div class="research-item">
+        <h3>自动驾驶</h3>
+        <p>智能导航、智能决策与控制，面向复杂动态环境的自主运动规划与感知融合，尤其关注海洋无人系统的自主航行与实时避碰问题。</p>
+      </div>
+      <div class="research-item">
+        <h3>机器人与人工智能</h3>
+        <p>深度强化学习、迁移强化学习，研究基于模型策略迁移的强化学习方法，实现无人系统在复杂未知环境中的高效自主决策与泛化能力。</p>
+      </div>
+      <div class="research-item">
+        <h3>多机器人协同与博弈</h3>
+        <p>无人系统的集群攻防对抗，涵盖无人水下航行器（AUV）、无人船（USV）、无人机（UAV）、无人车（UGV）等多类自主平台的跨域协同控制。</p>
+      </div>
+    </div>
+  </section>
+
+  <section id="projects">
+    <div class="section-label"><h2>近年科研项目</h2></div>
+    <div>
+      <div class="project-item">
+        <div class="project-num">01</div>
+        <div class="project-title">
+          <strong>动态海域多入侵目标的无人艇围捕方法研究</strong>
+          <small>国家自然科学基金青年项目 · 2025.01—2027.01 · 主持</small>
+        </div>
+        <div class="project-status status-active">在研</div>
+      </div>
+      <div class="project-item">
+        <div class="project-num">02</div>
+        <div class="project-title">
+          <strong>基于模型策略迁移的强化学习无人艇路径规划算法研究</strong>
+          <small>校企合作横向课题 · 2024.01—2026.12 · 主持</small>
+        </div>
+        <div class="project-status status-active">在研</div>
+      </div>
+      <div class="project-item">
+        <div class="project-num">03</div>
+        <div class="project-title">
+          <strong>面向粤港澳大湾区重点航道灾后监测的无人艇-机跨域协同装备研制及应用示范</strong>
+          <small>广东省重点领域研发计划项目 · 2023.01—2025.12 · 参与</small>
+        </div>
+        <div class="project-status status-active">在研</div>
+      </div>
+    </div>
+  </section>
+
+  <section id="publications">
+    <div class="section-label"><h2>代表性论文</h2></div>
+    <div class="pub-summary">
+      共发表论文 <strong>30余篇</strong>，其中 SCI 检索 <strong>10余篇</strong>，EI 检索 <strong>5篇</strong>。以下为部分第一作者论文：
+    </div>
+    <div>
+      <div class="pub-item">
+        <div class="pub-num">1</div>
+        <div>
+          <div class="pub-title">Efficient dynamic path planning algorithm for ASVs based on transfer reinforcement learning</div>
+          <div class="pub-meta"><span class="pub-journal">IEEE Transactions on Intelligent Transportation Systems</span>，2025，26(11)：19270–19280</div>
+        </div>
+      </div>
+      <div class="pub-item">
+        <div class="pub-num">2</div>
+        <div>
+          <div class="pub-title">Research on real-time collision avoidance and path planning of USVs in multi-obstacle ships environment</div>
+          <div class="pub-meta"><span class="pub-journal">Ocean Engineering</span>，2024，295(1)：1–15</div>
+        </div>
+      </div>
+      <div class="pub-item">
+        <div class="pub-num">3</div>
+        <div>
+          <div class="pub-title">Real-time planning and collision avoidance control method based on deep reinforcement learning</div>
+          <div class="pub-meta"><span class="pub-journal">Ocean Engineering</span>，2023，281(5)：1–16</div>
+        </div>
+      </div>
+      <div class="pub-item">
+        <div class="pub-num">4</div>
+        <div>
+          <div class="pub-title">Path planning and dynamic collision avoidance algorithm under COLREGs via deep reinforcement learning</div>
+          <div class="pub-meta"><span class="pub-journal">Neurocomputing</span>，2022，468(2)：181–197</div>
+        </div>
+      </div>
+      <div class="pub-item">
+        <div class="pub-num">5</div>
+        <div>
+          <div class="pub-title">Intelligent collision avoidance algorithms for USVs via deep reinforcement learning under COLREGs</div>
+          <div class="pub-meta"><span class="pub-journal">Ocean Engineering</span>，2020，217(1)：107704</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="service">
+    <div class="section-label"><h2>重要学术兼职</h2></div>
+    <div class="service-grid">
+      <div class="service-block">
+        <h3>期刊编委</h3>
+        <ul>
+          <li>《数字海洋与水下攻防》青年编委</li>
+          <li>《海洋信息技术与应用》青年编委</li>
+          <li>Robot Learning 青年编委</li>
+          <li>Journal of Artificial Intelligence and Control Systems 青年编委</li>
+        </ul>
+      </div>
+      <div class="service-block">
+        <h3>学会会员 / 审稿人</h3>
+        <ul>
+          <li>IEEE 会员</li>
+          <li>中国自动化学会会员</li>
+          <li>中国指挥与控制学会会员</li>
+          <li>中国人工智能学会会员</li>
+          <li>IEEE TIE / TITS / TVT 审稿人</li>
+          <li>Ocean Engineering 审稿人</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <section id="recruit">
+    <div class="section-label"><h2>招生信息</h2></div>
+    <div class="recruit-box">
+      <p>课题组拥有<span class="recruit-highlight">无人水下航行器、无人船、无人机、无人车</span>等多类自主平台，承担国家自然科学基金等横纵向项目，具备广泛的国内外合作资源。指导学生发表高水平论文、参加学科竞赛与学术会议，协助联系就业和出国深造机会。</p>
+      <p>特别欢迎具有<span class="recruit-highlight">机器人、自动化、人工智能</span>等专业背景，或修习过自动控制原理、现代控制理论、机器学习等课程的同学加入，共同在智能无人系统领域做真问题、出真成果。</p>
+      <p>不内卷、不画饼，该指导的时候在、该放手的时候不烦你。好好吃饭、好好睡觉、偶尔摸鱼也没关系，欢迎同频的你 😄 → <span class="recruit-highlight">xuxinli@usst.edu.cn</span></p>
+    </div>
+  </section>
+
+</main>
+
+<div class="contact-bar" id="contact">
+  <div class="contact-item">
+    <label>电子邮箱</label>
+    <p><a href="mailto:xuxinli@usst.edu.cn">xuxinli@usst.edu.cn</a></p>
+  </div>
+  <div class="contact-item">
+    <label>通讯地址</label>
+    <p>上海市军工路516号<br>上海理工大学机械工程学院</p>
+  </div>
+  <div class="contact-item">
+    <label>所在单位</label>
+    <p>上海理工大学<br>机械工程学院 · 工程基础系</p>
+  </div>
+</div>
+
+<script>
+  const io = new IntersectionObserver(
+    entries => entries.forEach(e => { if (e.isIntersecting) e.target.classList.add('visible'); }),
+    { threshold: 0.08 }
+  );
+  document.querySelectorAll('section').forEach(s => io.observe(s));
+  document.querySelectorAll('nav a').forEach(a => {
+    a.addEventListener('click', e => {
+      e.preventDefault();
+      document.querySelector(a.getAttribute('href'))?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    });
+  });
+</script>
+</body>
+</html>
